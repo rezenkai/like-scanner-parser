@@ -1,0 +1,16 @@
+[Unit]
+Description=Like-Scanner FastAPI Server (Savee Like Parser)
+After=network.target
+
+[Service]
+User=root
+WorkingDirectory=/var/www/myapp/Saves
+EnvironmentFile=/var/www/myapp/Saves/.env
+ExecStart=/var/www/myapp/.venv/bin/uvicorn like_scanner.app:app --host 0.0.0.0 --port 5020 --timeout-keep-alive 30
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
